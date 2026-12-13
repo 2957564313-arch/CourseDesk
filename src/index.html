@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://*.chaoxing.com https://*.cldisk.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>课簿</title><style>/*STYLE*/</style></head><body>
+<aside>
+ <div class="brand"><i class="book"></i>课簿 <small>COURSE DESK</small></div>
+ <button id="login" hidden class="primary">登录学习通</button>
+ <div class="cap">我的课程 <span id="count"></span><button class="flat" id="sync" title="更新当前学期的任务、成绩和资料">↻ 同步本学期</button></div>
+ <input id="filter" type="search" placeholder="搜索课程或教师" aria-label="搜索课程或教师">
+ <nav id="courses"></nav>
+ <div id="progress" hidden><div class="between"><span id="state"></span><button class="flat" id="pause">停止</button></div><progress id="meter" max="1" value="0"></progress><div id="phase"></div></div>
+ <div class="sideStatus" id="updated">正在读取本地记录</div>
+ <footer><button class="flat" id="directory">打开导出目录</button><button id="clear" class="flat">退出账号</button></footer>
+</aside>
+<main>
+ <div id="notice" role="status"><span id="msg"></span><button class="flat" id="stop" hidden>停止</button></div>
+ <div id="blocked" hidden>学习通需要验证。完成后点击「继续同步」。 <button class="flat" id="verify">前往验证 ↗</button></div>
+ <section id="welcome"><div class="kicker">我的课程</div><h1 id="welcomeTitle">正在加载课程…</h1><p id="hint">正在检查学习通登录状态。</p></section>
+ <section id="desk" hidden>
+ <div class="line between heading"><h2 id="title"></h2>
+ <div class="line"><button class="flat" id="original" title="在学习通中打开这门课">学习通 ↗</button><button id="refresh">更新</button></div></div>
+ <div id="gradePanel"></div>
+ <div id="cards"></div>
+ <div class="line between tabs"><div class="line" id="tabs">
+ <button id="works">作业</button><button id="exams">考试</button><button id="talks">讨论任务</button><button id="files">课程资料</button><button id="chapters">章节资料</button></div>
+ <button class="primary" id="save">导出 PDF</button></div>
+ <div class="line tools"><input type="search" id="search" placeholder="搜索作业或题目" aria-label="搜索记录">
+ <select id="status" aria-label="状态筛选"></select><span id="hits"></span></div>
+ <div id="moduleInfo" hidden></div><div id="table"></div><p class="sub" id="foot"></p>
+ </section>
+</main>
+<dialog id="detail"><button id="close" aria-label="关闭">×</button><div id="detailBody"></div></dialog>
+<script>/*APP*/</script></body></html>

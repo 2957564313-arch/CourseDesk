@@ -1,0 +1,33 @@
+# Build outputs and the WebView2 SDK restored by src/build.cmd
+/bin/
+/obj/
+/CourseDesk.exe
+/*.dll
+/*.pdb
+/LICENSE.txt
+/NOTICE.txt
+.vs/
+*.user
+*.suo
+*.part
+*.log
+*.zip
+
+# Local browser profiles, configuration and student exports
+WebView/
+*.WebView2/
+courses.dat
+课簿导出/
+exports/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.pdf
+*.docx
+*.pptx
+*.xlsx
+Thumbs.db
+.DS_Store
