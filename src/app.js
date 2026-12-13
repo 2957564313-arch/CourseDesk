@@ -752,7 +752,10 @@ function printable(rows,t){
     const items=rows.filter(r=>exportable(r,t)).slice().reverse();
     return '<style>body{font:11.5pt/1.75 "Microsoft YaHei",sans-serif;color:#17223d;margin:0}h1{font-size:17pt;margin:0 0 12px;padding:0 0 8px;border-bottom:2px solid #3b56b8;break-after:avoid}section+section{break-before:page}article{overflow-wrap:anywhere;white-space:pre-wrap;padding:11px 0;break-inside:avoid}article+article{border-top:1px solid #e4e9f2}img{max-width:100%;max-height:215mm;vertical-align:middle}.formula{max-height:13mm}.figure{margin:4px 0}</style>'+
       items.map(r=>'<section><h1>'+esc(r.name)+'</h1>'+r.questions.map((q,i)=>{
-        const text=q.replace(/^([（(][^()（）\n]{1,12}?题)[,，]\s*\d+(?:\.\d+)?\s*分([)）])/,'$1$2');
+        const text=q.replace(/^([（(][^()（）\n]{1,12}?题)[,，]\s*\d+(?:\.\d+)?\s*分([)）])/,'$1$2')
+          .replace(/^((?:[A-Za-z]+\d[\w-]*\s*)?)[（(]\s*(?:本题\s*)?\d+(?:\.\d+)?\s*分\s*[)）]\s*/,'$1')
+          .replace(/^true\.\s*(?=对|正确)/gm,'A. ').replace(/^false\.\s*(?=错|错误)/gm,'B. ')
+          .replace(/^([A-H])\.\s*\1$/gm,'$1');
         return '<article><b>'+(i+1)+'. </b>'+rich(text,r)+'</article>';
       }).join('')+'</section>').join('');
   }

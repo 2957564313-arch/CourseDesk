@@ -76,3 +76,4 @@ nav summary button.termSync{background:#f2f5ff}
 nav summary button.termSync:hover{background:#e3eaff}
 nav summary button.termSync:focus-visible{outline:2px solid #4562d6}
 @media(max-width:1020px){nav summary{font-size:12px}nav summary .currentTerm,nav summary button.termSync{font-size:11px;padding:0 4px}}
+#save.primary:disabled{background:#e6eaf3;border-color:#e0e5f0;color:#65748e;opacity:1;cursor:default}
